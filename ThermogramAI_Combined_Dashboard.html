@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermogram.AI Dashboard</title>
+<style>
+:root {
+  --navy:#0b1f3a;
+  --teal:#078ca5;
+  --teal2:#22b9ca;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --line:#dce7ef;
+  --muted:#6b7b8f;
+  --shadow:0 14px 34px rgba(16,35,63,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Noto Sans Thai","Sarabun","Tahoma","Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(34,185,202,.16), transparent 34%),
+    linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+  color:var(--navy);
+}
+.shell{
+  width:min(1680px,98vw);
+  margin:18px auto;
+}
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  background:rgba(255,255,255,.9);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:28px;
+  background:linear-gradient(135deg,var(--navy),var(--teal),var(--teal2));
+  box-shadow:0 12px 28px rgba(7,140,165,.22);
+}
+h1{
+  margin:0;
+  font-size:34px;
+  line-height:1.1;
+  font-weight:700;
+}
+.tabs{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.tabBtn{
+  border:1px solid var(--line);
+  background:white;
+  color:var(--navy);
+  border-radius:999px;
+  padding:11px 18px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  transition:.16s ease;
+}
+.tabBtn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(16,35,63,.10);
+}
+.tabBtn.active{
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  border-color:transparent;
+  color:white;
+}
+.viewer{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  height:calc(100vh - 132px);
+  min-height:720px;
+}
+iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:none;
+  background:white;
+}
+iframe.active{
+  display:block;
+}
+@media(max-width:820px){
+  .header{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  h1{
+    font-size:28px;
+  }
+  .viewer{
+    height:calc(100vh - 190px);
+    min-height:620px;
+  }
+}
+@media print{
+  .header{display:none}
+  .shell{width:100%;margin:0}
+  .viewer{height:auto;min-height:0;border:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="header">
+    <div class="brand">
+      <div class="logo">📍</div>
+      <div>
+        <h1>Thermogram.AI Dashboard</h1>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tabBtn active" onclick="showTab('pipeline', this)">Pipeline Overview</button>
+      <button class="tabBtn" onclick="showTab('stat', this)">Stat Dashboard</button>
+    </div>
+  </header>
+
+  <main class="viewer">
+    <iframe id="pipeline" class="active" title="Thermogram.AI Pipeline Overview" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Thermogram.AI Pipeline Overview&lt;/title&gt;
+&lt;style&gt;
+:root {
+  --navy:#0b1f3a; --ink:#132943; --muted:#6b7b8f; --teal:#078ca5; --teal2:#22b9ca;
+  --bg:#f4f8fb; --card:#ffffff; --line:#dce7ef; --line2:#edf2f6;
+  --green:#1d8b4d; --yellow:#c27a00; --red:#c94b43;
+  --softgreen:#eaf8ee; --softyellow:#fff5e4; --softred:#fff0ee; --softblue:#eaf6ff;
+  --shadow:0 16px 40px rgba(16,35,63,.10); --shadow2:0 8px 22px rgba(16,35,63,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:&quot;Noto Sans Thai&quot;, &quot;Sarabun&quot;, &quot;Tahoma&quot;, &quot;Segoe UI&quot;, Arial, sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 10% 0%,rgba(34,185,202,.18),transparent 34%),
+  radial-gradient(circle at 100% 0%,rgba(7,140,165,.12),transparent 30%),
+  linear-gradient(180deg,#fff 0%,var(--bg) 42%,#eef5f8 100%);
+}
+.wrap{width:min(1680px,97vw);margin:24px auto 44px}
+.header{display:flex;justify-content:space-between;gap:18px;align-items:stretch;margin-bottom:18px}
+.brand{flex:1;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.82);border:1px solid rgba(220,231,239,.95);border-radius:26px;padding:18px 22px;box-shadow:var(--shadow2);backdrop-filter:blur(10px)}
+.logo{width:68px;height:68px;border-radius:22px;background:linear-gradient(135deg,var(--navy),var(--teal),var(--teal2));display:grid;place-items:center;color:white;font-size:34px;box-shadow:0 18px 34px rgba(7,140,165,.26)}
+h1{font-size:38px;margin:0;line-height:1.08;letter-spacing:-.45px;color:var(--navy);font-weight:700}
+.sub{color:var(--muted);font-size:16px;margin-top:8px;font-weight:600}
+.lastTop{background:linear-gradient(135deg,var(--navy),#123e5e);color:white;border-radius:26px;padding:18px 22px;box-shadow:var(--shadow);min-width:250px;display:flex;flex-direction:column;justify-content:center}
+.lastTop small{display:block;font-weight:700;color:#bceff6} .lastTop b{font-size:27px;display:block;margin-top:7px;color:white}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow2);position:relative;overflow:hidden;min-height:116px}
+.kpi:before{content:&quot;&quot;;position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--teal2))}
+.kpi:nth-child(3):before{background:linear-gradient(90deg,#1d8b4d,#4fc47b)}.kpi:nth-child(4):before{background:linear-gradient(90deg,#c27a00,#f0b84d)}.kpi:nth-child(5):before{background:linear-gradient(90deg,#c94b43,#ed8178)}
+.kpi small{display:block;color:var(--muted);font-weight:650;font-size:13px;letter-spacing:.1px} .kpi .num{font-size:38px;color:var(--navy);font-weight:700;line-height:1;margin-top:14px;letter-spacing:-.6px}
+.kpi:nth-child(3) .num{color:var(--green)}.kpi:nth-child(4) .num{color:var(--yellow)}.kpi:nth-child(5) .num{color:var(--red)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:24px;padding:13px;margin-bottom:18px;box-shadow:var(--shadow2);backdrop-filter:blur(10px);align-items:center}
+.control{border:1px solid var(--line);border-radius:15px;background:#fbfdfe;padding:10px 13px;font-weight:700;color:var(--navy)}
+select,input,textarea{border:0;background:transparent;outline:0;color:var(--teal);font-weight:700;font-size:15px;font-family:inherit} input{min-width:240px}
+.dashboardGrid{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  grid-template-areas:
+    &quot;map last&quot;
+    &quot;province detail&quot;
+    &quot;table table&quot;;
+  gap:18px;
+  margin-bottom:18px;
+  align-items:start
+}
+.mapPanel{grid-area:map}
+.lastPanel{grid-area:last}
+.provincePanel{grid-area:province}
+.detailPanel{grid-area:detail}
+.tablePanel{grid-area:table}
+.panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(10px)}
+.panelHead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:20px 22px 12px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#fff,#fbfdfe)}
+.title{font-size:22px;font-weight:700;letter-spacing:-.15px;color:var(--navy);line-height:1.18} .hint{font-size:13px;color:var(--muted);margin-top:5px;font-weight:600;line-height:1.35}
+.mapBox{padding:16px 18px 20px}
+.mapCanvas{position:relative;width:100%;height:660px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 55% 20%,rgba(34,185,202,.16),transparent 32%),linear-gradient(180deg,#f9feff,#edf8fb);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.84)}
+.mapSvg{position:absolute;inset:22px 10px;width:calc(100% - 20px);height:calc(100% - 44px);z-index:1}
+.mapShape{fill:rgba(7,140,165,.15);stroke:rgba(7,140,165,.50);stroke-width:2.2;filter:drop-shadow(0 18px 24px rgba(16,35,63,.10))}
+.pinLayer{display:none}
+
+.svgPin{
+  cursor:pointer;
+}
+.svgPin .pinHalo{
+  fill:transparent;
+  stroke:transparent;
+  stroke-width:0;
+  pointer-events:none;
+}
+.svgPin.active .pinHalo{
+  fill:rgba(7,140,165,.10);
+  stroke:#078ca5;
+  stroke-width:4;
+}
+.svgPin .pinDot{
+  stroke:white;
+  stroke-width:4;
+  filter:drop-shadow(0 6px 8px rgba(16,35,63,.22));
+}
+.svgPin.high .pinDot{fill:#1d8b4d}
+.svgPin.med .pinDot{fill:#c27a00}
+.svgPin.low .pinDot{fill:#c94b43}
+.svgPin.active .pinDot{
+  stroke:#0b1f3a;
+  stroke-width:4;
+}
+.svgPin text.pinNo{
+  font-size:10.5px;
+  font-weight:700;
+  fill:white;
+  text-anchor:middle;
+  dominant-baseline:middle;
+  pointer-events:none;
+}
+.svgPin text.pinName{
+  display:none;
+  font-size:12px;
+  font-weight:700;
+  fill:#0b1f3a;
+  paint-order:stroke;
+  stroke:white;
+  stroke-width:5px;
+  stroke-linejoin:round;
+  text-anchor:middle;
+  pointer-events:none;
+}
+.svgPin:hover text.pinName,
+.svgPin.active text.pinName{
+  display:block;
+}
+
+.pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:6;display:flex;flex-direction:column;align-items:center;gap:0}
+.pinHead{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;border:3px solid white;box-shadow:0 10px 20px rgba(16,35,63,.24),0 0 0 5px rgba(7,140,165,.11)}
+.pinHead span{transform:rotate(45deg);font-size:11px;font-weight:700;color:white}
+.pin.high .pinHead{background:linear-gradient(135deg,#1d8b4d,#4fc47b)}.pin.med .pinHead{background:linear-gradient(135deg,#c27a00,#f0b84d)}.pin.low .pinHead{background:linear-gradient(135deg,#c94b43,#ed8178)}
+.pin.active .pinHead{box-shadow:0 0 0 7px rgba(37,182,200,.25),0 14px 24px rgba(16,35,63,.28);width:36px;height:36px}
+.pinLabel{margin-top:7px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11.5px;font-weight:700;color:var(--navy);box-shadow:0 6px 14px rgba(16,35,63,.10);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.pin:not(.active) .pinLabel{display:none} .pin:hover .pinLabel{display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px;font-weight:700} .legendItem{display:flex;align-items:center;gap:7px} .legendDot{width:12px;height:12px;border-radius:50%}
+.legendDot.high{background:#1d8b4d}.legendDot.med{background:#c27a00}.legendDot.low{background:#c94b43}
+.badge{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap;border:1px solid transparent;line-height:1.1}
+.high{background:var(--softgreen);color:var(--green);border-color:#ccebd6}.med{background:var(--softyellow);color:var(--yellow);border-color:#ffe4a9}.low{background:var(--softred);color:var(--red);border-color:#ffd3cf}.date{background:var(--softblue);color:#06758a;border-color:#ccecf4}.stage{background:#eef2f6;color:#435063;border-color:#dde7ef}
+.centerBody{padding:14px 18px 20px;max-height:470px;overflow:auto} .selectedBox{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:22px;padding:18px;background:radial-gradient(circle at top right,rgba(34,185,202,.14),transparent 45%),linear-gradient(135deg,#fff,#f7fcfe);margin-bottom:14px;position:sticky;top:0;z-index:2;box-shadow:0 10px 24px rgba(16,35,63,.07)}
+.selectedName{font-size:28px;font-weight:700;line-height:1.18;color:var(--navy);letter-spacing:-.2px} .meta{font-size:13px;color:var(--muted);margin-top:5px}
+.subCard{border:1px solid var(--line);border-radius:22px;padding:16px;background:#fff;margin-bottom:12px;box-shadow:0 8px 20px rgba(16,35,63,.055);transition:.18s ease} .subCard:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(16,35,63,.09)} .subCard.active{outline:4px solid rgba(37,182,200,.18);border-color:#25b6c8}
+.subTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start} .subName{font-size:17px;font-weight:700;color:var(--navy);line-height:1.25} .note{margin-top:11px;font-size:13.5px;color:#435063;line-height:1.55;font-weight:500} .next{margin-top:10px;font-weight:600;color:#2d4059;font-size:13.5px;line-height:1.45;background:#f6fafc;border:1px solid var(--line2);border-radius:14px;padding:10px 12px}
+.sideBody{padding:12px 16px 18px;display:grid;gap:11px;max-height:660px;overflow:auto} .barRow{display:grid;grid-template-columns:112px 1fr 38px;gap:10px;align-items:center;margin:9px 0;cursor:pointer;border-radius:15px;padding:7px 8px;transition:.18s ease} .barRow:hover{background:#f4fbfd;transform:translateX(2px)} .barRow.active{background:linear-gradient(90deg,#eafcff,#fff);box-shadow:inset 4px 0 0 var(--teal)}
+.pLabel{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--navy)} .track{height:30px;border:1px solid #d8e7ee;background:#edf5f8;border-radius:999px;overflow:hidden} .bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:999px;color:white;font-weight:700;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;min-width:34px} .count{font-size:16px;font-weight:700;color:var(--teal);text-align:right}
+.updateCard{border:1px solid var(--line);border-radius:20px;padding:14px 15px;background:linear-gradient(135deg,#fff,#f8fcfe);cursor:pointer;box-shadow:0 7px 18px rgba(16,35,63,.055);transition:.18s ease} .updateCard:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(16,35,63,.09)} .updateCard.active{outline:4px solid rgba(37,182,200,.18);border-color:#25b6c8;background:linear-gradient(135deg,#f0fdff,#fff)} .updateTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start} .updateTitle{font-size:16px;font-weight:700;color:var(--navy);line-height:1.25}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px} .btnSmall{padding:7px 10px;font-size:12px} .tableWrap{padding:12px 18px 20px;overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white} th,td{padding:12px 13px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;font-size:13.5px;line-height:1.45} th{background:#f8fcfe;color:#06758a;font-weight:700;white-space:nowrap;position:sticky;top:0;z-index:1;font-size:13px} tr:last-child td{border-bottom:0} th:last-child,td:last-child{border-right:0} tbody tr:hover{background:#fbfeff}
+button{border:0;border-radius:14px;padding:10px 14px;font-weight:650;cursor:pointer;font-family:inherit;transition:.16s ease;letter-spacing:.05px} button:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(16,35,63,.12)} .primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:white} .light{background:white;border:1px solid var(--line);color:var(--navy)} .danger{background:var(--softred);color:var(--red);border:1px solid #ffd3cf}
+.modalBg{position:fixed;inset:0;background:rgba(16,35,63,.62);display:none;align-items:center;justify-content:center;z-index:50;padding:18px;backdrop-filter:blur(8px)}.modalBg.show{display:flex} .modal{background:white;width:min(900px,96vw);max-height:92vh;overflow:auto;border-radius:26px;box-shadow:0 28px 80px rgba(16,35,63,.45);padding:24px} .modal h2{margin:0 0 18px;font-size:29px;color:var(--navy)} .form{display:grid;grid-template-columns:1fr 1fr;gap:15px} .full{grid-column:1/-1} label{display:block;font-weight:700;margin-bottom:7px;color:var(--navy)} .form input,.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:#fbfdfe;color:var(--navy);font-weight:700} .form textarea{min-height:92px;resize:vertical} .modalActions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+.provincePanel .sideBody,
+.detailPanel .centerBody{
+  max-height:470px;
+}
+.lastPanel .sideBody{
+  max-height:660px;
+}
+
+
+body{
+  -webkit-font-smoothing:antialiased;
+}
+b,strong{
+  font-weight:700;
+}
+.control{
+  font-size:13.5px;
+}
+.control select,
+.control input{
+  font-size:13.5px;
+}
+.meta{
+  font-weight:600;
+  line-height:1.35;
+}
+.detailItem{
+  line-height:1.35;
+}
+.detailItem small{
+  font-size:12px;
+}
+.detailItem b{
+  font-weight:650;
+}
+.svgPin text.pinNo{
+  font-family:Inter, &quot;Noto Sans Thai&quot;, &quot;IBM Plex Sans Thai&quot;, &quot;Segoe UI&quot;, Arial, sans-serif;
+}
+.svgPin text.pinName{
+  font-family:Inter, &quot;Noto Sans Thai&quot;, &quot;IBM Plex Sans Thai&quot;, &quot;Segoe UI&quot;, Arial, sans-serif;
+  font-weight:700;
+}
+
+
+/* Thai typography fix */
+body{
+  font-size:14px;
+  line-height:1.55;
+}
+h1{
+  font-size:36px !important;
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+}
+.sub{
+  font-size:15px !important;
+  font-weight:400 !important;
+}
+.title{
+  font-size:21px !important;
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+}
+.hint{
+  font-size:12.5px !important;
+  font-weight:400 !important;
+}
+.kpi small{
+  font-size:12.5px !important;
+  font-weight:500 !important;
+}
+.kpi .num{
+  font-size:36px !important;
+  font-weight:700 !important;
+}
+.lastTop small{
+  font-size:12.5px !important;
+  font-weight:500 !important;
+}
+.lastTop b{
+  font-size:22px !important;
+  font-weight:700 !important;
+}
+.updateTitle,
+.subName,
+.selectedName{
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+}
+.updateTitle{
+  font-size:15px !important;
+}
+.subName{
+  font-size:16px !important;
+}
+.selectedName{
+  font-size:26px !important;
+}
+.meta{
+  font-size:12.5px !important;
+  font-weight:400 !important;
+  color:#6b7b8f !important;
+}
+.badge{
+  font-size:11.5px !important;
+  font-weight:600 !important;
+  padding:5px 9px !important;
+}
+.note,
+.next{
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.55 !important;
+}
+.next b,
+.note b{
+  font-weight:600 !important;
+}
+.detailItem{
+  font-size:13px !important;
+  line-height:1.55 !important;
+}
+.detailItem small{
+  font-size:11.5px !important;
+  font-weight:500 !important;
+  color:#6b7b8f !important;
+}
+.detailItem b{
+  font-weight:600 !important;
+  color:#132943 !important;
+}
+button{
+  font-size:13px !important;
+  font-weight:600 !important;
+}
+th{
+  font-size:12.5px !important;
+  font-weight:600 !important;
+}
+td{
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+}
+.control{
+  font-size:13px !important;
+  font-weight:500 !important;
+}
+.control select,
+.control input{
+  font-size:13px !important;
+  font-weight:500 !important;
+}
+.pLabel,
+.count{
+  font-weight:600 !important;
+}
+.svgPin text.pinNo{
+  font-family:&quot;Tahoma&quot;, &quot;Segoe UI&quot;, Arial, sans-serif !important;
+  font-weight:700 !important;
+}
+.svgPin text.pinName{
+  font-family:&quot;Noto Sans Thai&quot;, &quot;Sarabun&quot;, &quot;Tahoma&quot;, &quot;Segoe UI&quot;, Arial, sans-serif !important;
+  font-weight:600 !important;
+}
+
+
+/* Slightly larger readable typography */
+body{
+  font-size:15px !important;
+  line-height:1.6 !important;
+}
+h1{
+  font-size:39px !important;
+}
+.sub{
+  font-size:16px !important;
+}
+.title{
+  font-size:23px !important;
+}
+.hint{
+  font-size:13.5px !important;
+}
+.kpi small{
+  font-size:13.5px !important;
+}
+.kpi .num{
+  font-size:39px !important;
+}
+.lastTop small{
+  font-size:13.5px !important;
+}
+.lastTop b{
+  font-size:24px !important;
+}
+.updateTitle{
+  font-size:16.5px !important;
+}
+.subName{
+  font-size:17px !important;
+}
+.selectedName{
+  font-size:28px !important;
+}
+.meta{
+  font-size:13.5px !important;
+}
+.badge{
+  font-size:12.5px !important;
+  padding:6px 10px !important;
+}
+.note,
+.next{
+  font-size:14.2px !important;
+  line-height:1.6 !important;
+}
+.detailItem{
+  font-size:14px !important;
+}
+.detailItem small{
+  font-size:12.5px !important;
+}
+button{
+  font-size:14px !important;
+}
+th{
+  font-size:13.5px !important;
+}
+td{
+  font-size:14.2px !important;
+  line-height:1.55 !important;
+}
+.control{
+  font-size:14px !important;
+}
+.control select,
+.control input{
+  font-size:14px !important;
+}
+.pLabel{
+  font-size:15px !important;
+}
+.count{
+  font-size:16px !important;
+}
+.btnSmall{
+  font-size:13px !important;
+}
+.svgPin text.pinNo{
+  font-size:11.5px !important;
+}
+.svgPin text.pinName{
+  font-size:13px !important;
+}
+
+
+/* Cleaner expanded Last Update detail table */
+.updateDetail{
+  margin-top:12px !important;
+  padding:0 !important;
+  border:1px solid var(--line) !important;
+  border-radius:16px !important;
+  background:#ffffff !important;
+  overflow:hidden !important;
+}
+.updateDetailTable{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+.updateDetailTable th,
+.updateDetailTable td{
+  border-bottom:1px solid var(--line2);
+  padding:10px 12px;
+  vertical-align:top;
+  font-size:14px !important;
+  line-height:1.5 !important;
+}
+.updateDetailTable th{
+  width:135px;
+  color:#6b7b8f;
+  background:#f8fcfe;
+  font-weight:600 !important;
+  white-space:nowrap;
+}
+.updateDetailTable td{
+  color:#132943;
+  font-weight:500 !important;
+}
+.updateDetailTable tr:last-child th,
+.updateDetailTable tr:last-child td{
+  border-bottom:0;
+}
+.updateDetailTable .fullText{
+  font-weight:500 !important;
+  color:#24364d;
+}
+
+
+.brand h1{
+  font-size:44px !important;
+  font-weight:700 !important;
+}
+.brand .sub{
+  display:none !important;
+}
+
+
+.brand h1{
+  font-size:40px !important;
+  font-weight:700 !important;
+}
+
+@media(max-width:1350px){.dashboardGrid{grid-template-columns:1fr;grid-template-areas:&quot;map&quot; &quot;last&quot; &quot;province&quot; &quot;detail&quot; &quot;table&quot;}.mapCanvas{height:720px}.kpis{grid-template-columns:repeat(2,1fr)}.header{flex-direction:column}} @media(max-width:720px){.wrap{width:94vw}h1{font-size:32px}.kpis{grid-template-columns:1fr}.brand{align-items:flex-start}.logo{width:56px;height:56px}.form{grid-template-columns:1fr}.mapCanvas{height:620px}} @media print{.toolbar,.actions,.modalBg{display:none!important}.panel,.kpi,.lastTop,.brand{box-shadow:none}.wrap{width:100%;margin:0}.dashboardGrid{grid-template-columns:1fr}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;header&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;&lt;div class=&quot;logo&quot;&gt;📍&lt;/div&gt;&lt;div&gt;&lt;h1&gt;Thermogram.AI Pipeline Overview&lt;/h1&gt;&lt;div class=&quot;sub&quot; style=&quot;display:none&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;lastTop&quot;&gt;&lt;small&gt;Last Update&lt;/small&gt;&lt;b id=&quot;overallLastUpdate&quot;&gt;9 มิ.ย. 2569&lt;/b&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;section class=&quot;kpis&quot;&gt;
+    &lt;div class=&quot;kpi&quot;&gt;&lt;small&gt;Project ทั้งหมด&lt;/small&gt;&lt;div class=&quot;num&quot; id=&quot;totalProject&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;kpi&quot;&gt;&lt;small&gt;จังหวัดทั้งหมด&lt;/small&gt;&lt;div class=&quot;num&quot; id=&quot;totalProvince&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;kpi&quot;&gt;&lt;small&gt;High Opportunity&lt;/small&gt;&lt;div class=&quot;num&quot; id=&quot;highOpp&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;kpi&quot;&gt;&lt;small&gt;Med Opportunity&lt;/small&gt;&lt;div class=&quot;num&quot; id=&quot;medOpp&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;kpi&quot;&gt;&lt;small&gt;Low Opportunity&lt;/small&gt;&lt;div class=&quot;num&quot; id=&quot;lowOpp&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class=&quot;toolbar&quot;&gt;
+    &lt;div class=&quot;control&quot;&gt;ภาค: &lt;select id=&quot;regionFilter&quot; onchange=&quot;renderAll()&quot;&gt;&lt;/select&gt;&lt;/div&gt;
+    &lt;div class=&quot;control&quot;&gt;Opportunity: &lt;select id=&quot;oppFilter&quot; onchange=&quot;renderAll()&quot;&gt;&lt;option value=&quot;ALL&quot;&gt;ทั้งหมด&lt;/option&gt;&lt;option&gt;High&lt;/option&gt;&lt;option&gt;Med&lt;/option&gt;&lt;option&gt;Low&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+    &lt;div class=&quot;control&quot;&gt;เรียงลำดับ: &lt;select id=&quot;rankSort&quot; onchange=&quot;renderAll(false)&quot;&gt;
+      &lt;option value=&quot;projectDesc&quot;&gt;จำนวน Project มาก → น้อย&lt;/option&gt;&lt;option value=&quot;projectAsc&quot;&gt;จำนวน Project น้อย → มาก&lt;/option&gt;&lt;option value=&quot;lastDesc&quot;&gt;Last Update ใหม่ → เก่า&lt;/option&gt;&lt;option value=&quot;lastAsc&quot;&gt;Last Update เก่า → ใหม่&lt;/option&gt;&lt;option value=&quot;highDesc&quot;&gt;High Opportunity มาก → น้อย&lt;/option&gt;&lt;option value=&quot;winDesc&quot;&gt;Avg Win% สูง → ต่ำ&lt;/option&gt;&lt;option value=&quot;provinceAZ&quot;&gt;จังหวัด A → Z&lt;/option&gt;
+    &lt;/select&gt;&lt;/div&gt;
+    &lt;div class=&quot;control&quot;&gt;ค้นหา: &lt;input id=&quot;searchBox&quot; oninput=&quot;renderAll()&quot; placeholder=&quot;ค้นหาจังหวัด / โปรเจค / note&quot;&gt;&lt;/div&gt;
+    &lt;button class=&quot;primary&quot; onclick=&quot;openAddModal()&quot;&gt;+ เพิ่ม Project&lt;/button&gt;&lt;button class=&quot;light&quot; onclick=&quot;saveToLocal()&quot;&gt;บันทึกข้อมูล&lt;/button&gt;&lt;button class=&quot;light&quot; onclick=&quot;downloadHTML()&quot;&gt;Download HTML&lt;/button&gt;&lt;button class=&quot;light&quot; onclick=&quot;window.print()&quot;&gt;Print / Save PDF&lt;/button&gt;&lt;button class=&quot;danger&quot; onclick=&quot;resetData()&quot;&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;section class=&quot;dashboardGrid&quot;&gt;
+    
+    &lt;div class=&quot;panel mapPanel&quot;&gt;
+      &lt;div class=&quot;panelHead&quot;&gt;&lt;div&gt;&lt;div class=&quot;title&quot;&gt;🗺️ Thailand Project Pin Map&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;คลิกหมุดแล้วหมุดจะถูกยกขึ้นมาอยู่บนสุด พร้อมวง highlight&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;mapBox&quot;&gt;
+        &lt;div class=&quot;mapCanvas&quot;&gt;
+          &lt;svg class=&quot;mapSvg&quot; viewBox=&quot;0 0 520 780&quot; preserveAspectRatio=&quot;xMidYMid meet&quot;&gt;
+            &lt;path class=&quot;mapShape&quot; d=&quot;M458.0,331.8 L408.3,324.9 L339.8,334.1 L305.9,373.8 L318.4,431.5 L270.8,409.5 L225.5,410.4 L233.3,372.9 L186.6,373.2 L182.4,425.7 L153.8,495.5 L136.6,537.7 L140.2,572.3 L174.8,573.8 L196.3,617.4 L205.8,658.7 L235.4,686.1 L267.5,691.7 L294.9,716.4 L277.6,736.1 L242.6,741.8 L238.4,717.2 L195.2,696.3 L186.0,704.8 L165.1,686.5 L156.0,662.9 L127.8,635.9 L102.2,613.2 L93.5,641.3 L83.4,614.8 L89.2,585.0 L104.8,539.1 L130.5,490.0 L159.6,445.5 L138.9,401.9 L139.7,379.7 L133.6,353.1 L98.3,315.1 L85.6,291.1 L103.9,282.3 L123.3,240.8 L101.6,209.3 L68.0,174.4 L42.4,132.5 L64.7,123.8 L88.9,72.1 L126.3,70.0 L157.2,49.3 L187.6,38.2 L210.5,53.0 L213.6,81.7 L249.4,83.9 L236.3,134.2 L237.6,177.0 L293.4,148.5 L309.3,156.9 L340.3,155.6 L351.0,138.9 L391.1,142.2 L431.4,181.0 L434.7,228.2 L477.6,269.8 L475.2,310.2 L458.0,331.8 Z&quot;&gt;&lt;/path&gt;
+            &lt;g id=&quot;pinLayerSvg&quot;&gt;&lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;div class=&quot;pinLayer&quot; id=&quot;pinLayer&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;legend&quot;&gt;&lt;div class=&quot;legendItem&quot;&gt;&lt;span class=&quot;legendDot high&quot;&gt;&lt;/span&gt; High&lt;/div&gt;&lt;div class=&quot;legendItem&quot;&gt;&lt;span class=&quot;legendDot med&quot;&gt;&lt;/span&gt; Med&lt;/div&gt;&lt;div class=&quot;legendItem&quot;&gt;&lt;span class=&quot;legendDot low&quot;&gt;&lt;/span&gt; Low&lt;/div&gt;&lt;div class=&quot;legendItem&quot;&gt;หมุด = 1 Project&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+
+
+    
+    &lt;div class=&quot;panel lastPanel&quot;&gt;
+      &lt;div class=&quot;panelHead&quot;&gt;&lt;div&gt;&lt;div class=&quot;title&quot;&gt;🕒 Last Update&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;กดรายการเพื่อดูรายละเอียดใต้รายการและด้านล่าง&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;sideBody&quot; id=&quot;lastUpdateList&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+
+
+    
+    &lt;div class=&quot;panel provincePanel&quot;&gt;
+      &lt;div class=&quot;panelHead&quot;&gt;&lt;div&gt;&lt;div class=&quot;title&quot;&gt;📊 Province Ranking / จังหวัด&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;กดจังหวัดเพื่อดู Project ด้านขวา&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;sideBody&quot; id=&quot;provinceChart&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+
+
+    
+    &lt;div class=&quot;panel detailPanel&quot;&gt;
+      &lt;div class=&quot;panelHead&quot;&gt;&lt;div&gt;&lt;div class=&quot;title&quot;&gt;📍 Selected Detail&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;แสดง Project ที่คลิกจากแผนที่ หรือจังหวัดที่เลือกจากตรงกลาง&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;centerBody&quot;&gt;&lt;div class=&quot;selectedBox&quot;&gt;&lt;div&gt;&lt;div class=&quot;selectedName&quot; id=&quot;selectedTitle&quot;&gt;ทั้งหมด&lt;/div&gt;&lt;div class=&quot;meta&quot; id=&quot;selectedMeta&quot;&gt;แสดงทุก Project&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;badge date&quot; id=&quot;selectedLastUpdate&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;detailList&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+
+
+    
+    &lt;div class=&quot;panel tablePanel&quot;&gt;
+      &lt;div class=&quot;panelHead&quot;&gt;&lt;div&gt;&lt;div class=&quot;title&quot;&gt;📋 Full Pipeline Table&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;ตารางรวมทั้งหมด สามารถกด Edit ได้&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;tableWrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;จังหวัด&lt;/th&gt;&lt;th&gt;ประเภท&lt;/th&gt;&lt;th&gt;โปรเจคย่อย&lt;/th&gt;&lt;th&gt;Last Update&lt;/th&gt;&lt;th&gt;Opportunity&lt;/th&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th&gt;Key Note&lt;/th&gt;&lt;th&gt;Next Action&lt;/th&gt;&lt;th&gt;Manage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;fullRows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;div class=&quot;modalBg&quot; id=&quot;editModal&quot;&gt;
+  &lt;div class=&quot;modal&quot;&gt;
+    &lt;h2 id=&quot;modalTitle&quot;&gt;แก้ไข Project&lt;/h2&gt;
+    &lt;div class=&quot;form&quot;&gt;
+      &lt;div&gt;&lt;label&gt;Project / หน่วยงาน&lt;/label&gt;&lt;input id=&quot;fProject&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;จังหวัด&lt;/label&gt;&lt;input id=&quot;fProvince&quot;&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;label&gt;ประเภท&lt;/label&gt;&lt;select id=&quot;fType&quot;&gt;&lt;option&gt;อบจ.&lt;/option&gt;&lt;option&gt;อบต.&lt;/option&gt;&lt;option&gt;รพ.สต.&lt;/option&gt;&lt;option&gt;โรงพยาบาล&lt;/option&gt;&lt;option&gt;เทศบาล&lt;/option&gt;&lt;option&gt;ศูนย์อนามัย&lt;/option&gt;&lt;option&gt;อื่น ๆ&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;ภาค&lt;/label&gt;&lt;select id=&quot;fRegion&quot;&gt;&lt;/select&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;label&gt;Last Update&lt;/label&gt;&lt;input id=&quot;fUpdateDate&quot; type=&quot;date&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Opportunity&lt;/label&gt;&lt;select id=&quot;fOpp&quot;&gt;&lt;option&gt;High&lt;/option&gt;&lt;option&gt;Med&lt;/option&gt;&lt;option&gt;Low&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;label&gt;Stage&lt;/label&gt;&lt;input id=&quot;fStage&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Win%&lt;/label&gt;&lt;input id=&quot;fWin&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;full&quot;&gt;&lt;label&gt;Key Note&lt;/label&gt;&lt;textarea id=&quot;fNote&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;div class=&quot;full&quot;&gt;&lt;label&gt;Next Action&lt;/label&gt;&lt;textarea id=&quot;fAction&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;modalActions&quot;&gt;&lt;button class=&quot;light&quot; onclick=&quot;closeModal()&quot;&gt;ยกเลิก&lt;/button&gt;&lt;button class=&quot;primary&quot; onclick=&quot;saveProject()&quot;&gt;บันทึก&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const defaultProjects = [{&quot;project&quot;: &quot;อบจ.เพชรบูรณ์&quot;, &quot;region&quot;: &quot;ภาคเหนือ&quot;, &quot;stage&quot;: &quot;Request Demo&quot;, &quot;win&quot;: 65, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-06-09&quot;, &quot;note&quot;: &quot;นายก Request Demo เครื่อง Thermogram.AI&quot;, &quot;action&quot;: &quot;เสนอวัน Demo + เตรียมชุดนำเสนอสำหรับผู้บริหาร&quot;, &quot;order&quot;: 1, &quot;id&quot;: &quot;p1&quot;, &quot;province&quot;: &quot;เพชรบูรณ์&quot;, &quot;type&quot;: &quot;อบจ.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;โรงพยาบาลราชพิพัฒน์&quot;, &quot;region&quot;: &quot;ภาคกลาง&quot;, &quot;stage&quot;: &quot;ขอใบเสนอราคา&quot;, &quot;win&quot;: 70, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-06-09&quot;, &quot;note&quot;: &quot;สาธิตการใช้เครื่องให้เจ้าหน้าที่ 2 ราย และขอใบเสนอราคาเพื่อนำเข้าที่ประชุม&quot;, &quot;action&quot;: &quot;ส่งใบเสนอราคา + เอกสารประกอบการนำเข้าที่ประชุม&quot;, &quot;order&quot;: 2, &quot;id&quot;: &quot;p2&quot;, &quot;province&quot;: &quot;กรุงเทพฯ&quot;, &quot;type&quot;: &quot;โรงพยาบาล&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;อบต.มาบยางพร ระยอง&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;On process&quot;, &quot;win&quot;: 70, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-06-09&quot;, &quot;note&quot;: &quot;อยู่ระหว่างติดตามความคืบหน้าหลังให้ข้อมูลเกี่ยวกับ Thermogram.AI&quot;, &quot;action&quot;: &quot;Follow up หลังนำเสนอและประสานเรื่องงบประมาณ/ประชุมต่อ&quot;, &quot;order&quot;: 3, &quot;id&quot;: &quot;p3&quot;, &quot;province&quot;: &quot;ระยอง&quot;, &quot;type&quot;: &quot;อบต.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;อบจ.ลำพูน&quot;, &quot;region&quot;: &quot;ภาคเหนือ&quot;, &quot;stage&quot;: &quot;ทดลองเจ้าหน้าที่ 19 มิ.ย.&quot;, &quot;win&quot;: 60, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-06-09&quot;, &quot;note&quot;: &quot;นายกและทีมกังวลเรื่องการเก็บข้อมูลและ PDPA / มีการทดลองกับเจ้าหน้าที่วันที่ 19 มิ.ย.&quot;, &quot;action&quot;: &quot;เตรียม PDPA briefing, consent form และ flow การเก็บข้อมูลก่อนวันทดลอง&quot;, &quot;order&quot;: 4, &quot;id&quot;: &quot;p4&quot;, &quot;province&quot;: &quot;ลำพูน&quot;, &quot;type&quot;: &quot;อบจ.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;อบจ.ปทุมธานี&quot;, &quot;region&quot;: &quot;ภาคกลาง&quot;, &quot;stage&quot;: &quot;รอนัด Demo&quot;, &quot;win&quot;: 65, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-06-09&quot;, &quot;note&quot;: &quot;รองนายกสนใจ และต้องการนัดวันเพื่อ Demo เครื่อง&quot;, &quot;action&quot;: &quot;ประสานวัน Demo เครื่องกับทีมรองนายก&quot;, &quot;order&quot;: 5, &quot;id&quot;: &quot;p5&quot;, &quot;province&quot;: &quot;ปทุมธานี&quot;, &quot;type&quot;: &quot;อบจ.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;อบจ.ประจวบคีรีขันธ์&quot;, &quot;region&quot;: &quot;ภาคใต้ตอนบน&quot;, &quot;stage&quot;: &quot;ขอใบเสนอราคา&quot;, &quot;win&quot;: 80, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-06-09&quot;, &quot;note&quot;: &quot;ขอใบเสนอราคาเพื่อซื้อ/ตรวจให้เจ้าหน้าที่ 50 คน&quot;, &quot;action&quot;: &quot;จัดทำใบเสนอราคา + Scope การตรวจเจ้าหน้าที่ 50 คน ส่งให้ อบจ.&quot;, &quot;order&quot;: 6, &quot;id&quot;: &quot;p6&quot;, &quot;province&quot;: &quot;ประจวบคีรีขันธ์&quot;, &quot;type&quot;: &quot;อบจ.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;อบต.วังใหม่ จันทบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;Done&quot;, &quot;win&quot;: 100, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;Bundle: TMG+LAB / ใช้เป็น Reference case ได้&quot;, &quot;action&quot;: &quot;ส่ง Proposal Bundle TMG + LAB&quot;, &quot;order&quot;: 7, &quot;id&quot;: &quot;p7&quot;, &quot;province&quot;: &quot;จันทบุรี&quot;, &quot;type&quot;: &quot;อบต.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;อบจ.เชียงใหม่&quot;, &quot;region&quot;: &quot;ภาคเหนือ&quot;, &quot;stage&quot;: &quot;Plan&quot;, &quot;win&quot;: 75, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-05-26&quot;, &quot;note&quot;: &quot;นำเสนอเทคโนโลยี TMG / Thermogram มีประโยชน์ แต่ยังเบิก สปสช. ไม่ได้&quot;, &quot;action&quot;: &quot;ทำ Proposal และคำนวณงบตามประชากร&quot;, &quot;order&quot;: 8, &quot;id&quot;: &quot;p8&quot;, &quot;province&quot;: &quot;เชียงใหม่&quot;, &quot;type&quot;: &quot;อบจ.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;รพสต.มาบยางพร ระยอง&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;On process&quot;, &quot;win&quot;: 70, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;นัดนำเสนอเทคโนโลยีและคุยเรื่องตั้งงบประมาณ&quot;, &quot;action&quot;: &quot;รอทาง อบต. อนุมัติงบประมาณ&quot;, &quot;order&quot;: 9, &quot;id&quot;: &quot;p9&quot;, &quot;province&quot;: &quot;ระยอง&quot;, &quot;type&quot;: &quot;รพ.สต.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;โรงพยาบาลกระทุ่มแบน&quot;, &quot;region&quot;: &quot;ภาคกลาง&quot;, &quot;stage&quot;: &quot;รอ paper&quot;, &quot;win&quot;: 65, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;ทำโครงการเปรียบเทียบประสิทธิภาพ Thermogram กับการคลำตรวจด้วยแพทย์&quot;, &quot;action&quot;: &quot;F/U paper&quot;, &quot;order&quot;: 10, &quot;id&quot;: &quot;p10&quot;, &quot;province&quot;: &quot;สมุทรสาคร&quot;, &quot;type&quot;: &quot;โรงพยาบาล&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;เทศบาลเมืองจันทบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;Follow up&quot;, &quot;win&quot;: 60, &quot;potential&quot;: &quot;MED&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;Pilot Model ตรวจสุขภาพ / สนใจ Demo Thermogram 100 tests (Done)&quot;, &quot;action&quot;: &quot;รอตั้งงบประมาณ + เตรียม Demo Plan 100 tests (Done)&quot;, &quot;order&quot;: 11, &quot;id&quot;: &quot;p11&quot;, &quot;province&quot;: &quot;จันทบุรี&quot;, &quot;type&quot;: &quot;เทศบาล&quot;, &quot;opp&quot;: &quot;Med&quot;}, {&quot;project&quot;: &quot;อบต.ขลุง จันทบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;รอ Demo&quot;, &quot;win&quot;: 55, &quot;potential&quot;: &quot;MED&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;กำลังจะมี Model ตรวจสุขภาพ&quot;, &quot;action&quot;: &quot;รอตั้งงบประมาณและระบุวันส่งงาน&quot;, &quot;order&quot;: 12, &quot;id&quot;: &quot;p12&quot;, &quot;province&quot;: &quot;จันทบุรี&quot;, &quot;type&quot;: &quot;อบต.&quot;, &quot;opp&quot;: &quot;Med&quot;}, {&quot;project&quot;: &quot;อบจ.จันทบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;Follow up&quot;, &quot;win&quot;: 55, &quot;potential&quot;: &quot;HIGH&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;ขอดู Model อบต.วังใหม่ / ใช้ อบต.วังใหม่ เป็นตัวอย่างเพื่อดึง อบจ.&quot;, &quot;action&quot;: &quot;ทำ Model จาก อบต.วังใหม่ แล้วเข้าหา อบจ.&quot;, &quot;order&quot;: 13, &quot;id&quot;: &quot;p13&quot;, &quot;province&quot;: &quot;จันทบุรี&quot;, &quot;type&quot;: &quot;อบจ.&quot;, &quot;opp&quot;: &quot;High&quot;}, {&quot;project&quot;: &quot;ศูนย์อนามัย ขอนแก่น&quot;, &quot;region&quot;: &quot;ภาคอีสาน&quot;, &quot;stage&quot;: &quot;รอ paper&quot;, &quot;win&quot;: 50, &quot;potential&quot;: &quot;MED&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;ทำงานวิจัยร่วมกับ เปรียบเทียบประสิทธิภาพ Thermogram กับการคลำ มีโอกาสในการตั้งงบซื้อเพื่อทดแทนการคลำตรวจ&quot;, &quot;action&quot;: &quot;รอ Paper แล้วนำเสนอขายตัว Thermogram&quot;, &quot;order&quot;: 14, &quot;id&quot;: &quot;p14&quot;, &quot;province&quot;: &quot;ขอนแก่น&quot;, &quot;type&quot;: &quot;ศูนย์อนามัย&quot;, &quot;opp&quot;: &quot;Med&quot;}, {&quot;project&quot;: &quot;อบจ. กาญจนบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันตก&quot;, &quot;stage&quot;: &quot;Low Potential&quot;, &quot;win&quot;: 10, &quot;potential&quot;: &quot;LOW&quot;, &quot;updateDate&quot;: &quot;2026-05-22&quot;, &quot;note&quot;: &quot;นายก อบจ. ยึดใน Standard screening เป็นหลัก และทำการจัดซื้อรถ Mammogram แล้ว&quot;, &quot;action&quot;: &quot;หาแนวทาง Plug-in กับรถ Mammogram ในอนาคต&quot;, &quot;order&quot;: 15, &quot;id&quot;: &quot;p15&quot;, &quot;province&quot;: &quot;กาญจนบุรี&quot;, &quot;type&quot;: &quot;อบจ.&quot;, &quot;opp&quot;: &quot;Low&quot;}, {&quot;project&quot;: &quot;อบต.พานทองหนองกะขะ ชลบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;Positive&quot;, &quot;win&quot;: 10, &quot;potential&quot;: &quot;LOW&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;Positive ส่งข้อมูลเพิ่มเติม / พื้นที่ใกล้สัตหีบเป็นประกันสังคมเป็นส่วนใหญ่ มากกว่า สปสช.&quot;, &quot;action&quot;: &quot;ส่งข้อมูลเพิ่มเติมและประเมินช่องทางที่ไม่พึ่ง สปสช.&quot;, &quot;order&quot;: 16, &quot;id&quot;: &quot;p16&quot;, &quot;province&quot;: &quot;ชลบุรี&quot;, &quot;type&quot;: &quot;อบต.&quot;, &quot;opp&quot;: &quot;Low&quot;}, {&quot;project&quot;: &quot;อบต พานทอง ชลบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;Low Potential&quot;, &quot;win&quot;: 0, &quot;potential&quot;: &quot;LOW&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;ไม่มีงบตรวจประชาชน&quot;, &quot;action&quot;: &quot;F/U ต่อ&quot;, &quot;order&quot;: 17, &quot;id&quot;: &quot;p17&quot;, &quot;province&quot;: &quot;ชลบุรี&quot;, &quot;type&quot;: &quot;อบต.&quot;, &quot;opp&quot;: &quot;Low&quot;}, {&quot;project&quot;: &quot;อบต.หนองหงษ์ ชลบุรี&quot;, &quot;region&quot;: &quot;ภาคตะวันออก&quot;, &quot;stage&quot;: &quot;Low Potential&quot;, &quot;win&quot;: 0, &quot;potential&quot;: &quot;LOW&quot;, &quot;updateDate&quot;: &quot;2026-05-27&quot;, &quot;note&quot;: &quot;ไม่มีงบด้านสุขภาพ&quot;, &quot;action&quot;: &quot;F/U ต่อ&quot;, &quot;order&quot;: 18, &quot;id&quot;: &quot;p18&quot;, &quot;province&quot;: &quot;ชลบุรี&quot;, &quot;type&quot;: &quot;อบต.&quot;, &quot;opp&quot;: &quot;Low&quot;}];
+let projects = JSON.parse(localStorage.getItem(&quot;thermoAccuratePinMapProjects&quot;) || &quot;null&quot;) || structuredClone(defaultProjects);
+let selectedProvince = &quot;ALL&quot;;
+let selectedProjectId = null;
+let editingId = null;
+const provinceCoords = {&quot;เชียงใหม่&quot;: {&quot;x&quot;: 127.7, &quot;y&quot;: 116.1}, &quot;ลำพูน&quot;: {&quot;x&quot;: 128.9, &quot;y&quot;: 126.3}, &quot;เพชรบูรณ์&quot;: {&quot;x&quot;: 242.9, &quot;y&quot;: 229.3}, &quot;ขอนแก่น&quot;: {&quot;x&quot;: 331.7, &quot;y&quot;: 228.2}, &quot;ปทุมธานี&quot;: {&quot;x&quot;: 209.3, &quot;y&quot;: 343.8}, &quot;กรุงเทพฯ&quot;: {&quot;x&quot;: 208.0, &quot;y&quot;: 356.5}, &quot;สมุทรสาคร&quot;: {&quot;x&quot;: 196.0, &quot;y&quot;: 366.5}, &quot;กาญจนบุรี&quot;: {&quot;x&quot;: 156.7, &quot;y&quot;: 343.7}, &quot;ชลบุรี&quot;: {&quot;x&quot;: 233.6, &quot;y&quot;: 375.4}, &quot;ระยอง&quot;: {&quot;x&quot;: 248.1, &quot;y&quot;: 407.8}, &quot;จันทบุรี&quot;: {&quot;x&quot;: 292.9, &quot;y&quot;: 411.2}, &quot;ประจวบคีรีขันธ์&quot;: {&quot;x&quot;: 170.7, &quot;y&quot;: 449.3}, &quot;ไม่ระบุจังหวัด&quot;: {&quot;x&quot;: 223.8, &quot;y&quot;: 320.9}};
+
+function hydrate() {
+  projects = projects.map((p, i) =&gt; ({
+    id: p.id || (&quot;p&quot; + (i+1)), project: p.project || &quot;&quot;, province: p.province || inferProvince(p.project || &quot;&quot;), type: p.type || inferType(p.project || &quot;&quot;), region: p.region || &quot;ภาคตะวันออก&quot;,
+    updateDate: p.updateDate || new Date().toISOString().slice(0,10), opp: p.opp || (p.potential===&quot;HIGH&quot; ? &quot;High&quot; : p.potential===&quot;MED&quot; ? &quot;Med&quot; : &quot;Low&quot;),
+    potential: p.potential || (p.opp===&quot;High&quot; ? &quot;HIGH&quot; : p.opp===&quot;Med&quot; ? &quot;MED&quot; : &quot;LOW&quot;), stage: p.stage || &quot;&quot;, win: Number(p.win || 0), note: p.note || &quot;&quot;, action: p.action || &quot;&quot;, order: p.order || i+1
+  }));
+}
+function inferProvince(name) {
+  const map = {&quot;เพชรบูรณ์&quot;:&quot;เพชรบูรณ์&quot;,&quot;ราชพิพัฒน์&quot;:&quot;กรุงเทพฯ&quot;,&quot;มาบยางพร&quot;:&quot;ระยอง&quot;,&quot;ลำพูน&quot;:&quot;ลำพูน&quot;,&quot;ปทุมธานี&quot;:&quot;ปทุมธานี&quot;,&quot;ประจวบ&quot;:&quot;ประจวบคีรีขันธ์&quot;,&quot;วังใหม่&quot;:&quot;จันทบุรี&quot;,&quot;เชียงใหม่&quot;:&quot;เชียงใหม่&quot;,&quot;กระทุ่มแบน&quot;:&quot;สมุทรสาคร&quot;,&quot;จันทบุรี&quot;:&quot;จันทบุรี&quot;,&quot;ขลุง&quot;:&quot;จันทบุรี&quot;,&quot;ขอนแก่น&quot;:&quot;ขอนแก่น&quot;,&quot;กาญจนบุรี&quot;:&quot;กาญจนบุรี&quot;,&quot;พานทอง&quot;:&quot;ชลบุรี&quot;,&quot;หนองหงษ์&quot;:&quot;ชลบุรี&quot;};
+  for (const k in map) if (name.includes(k)) return map[k];
+  return &quot;ไม่ระบุจังหวัด&quot;;
+}
+function inferType(name) {
+  const compact = name.replaceAll(&quot; &quot;,&quot;&quot;);
+  if(compact.includes(&quot;รพสต&quot;) || compact.includes(&quot;รพ.สต&quot;)) return &quot;รพ.สต.&quot;;
+  if(compact.includes(&quot;อบจ&quot;)) return &quot;อบจ.&quot;;
+  if(compact.includes(&quot;อบต&quot;)) return &quot;อบต.&quot;;
+  if(compact.includes(&quot;เทศบาล&quot;)) return &quot;เทศบาล&quot;;
+  if(compact.includes(&quot;โรงพยาบาล&quot;)) return &quot;โรงพยาบาล&quot;;
+  if(compact.includes(&quot;ศูนย์อนามัย&quot;)) return &quot;ศูนย์อนามัย&quot;;
+  return &quot;อื่น ๆ&quot;;
+}
+function thaiDate(iso) { if(!iso) return &quot;-&quot;; const months=[&quot;&quot;,&quot;ม.ค.&quot;,&quot;ก.พ.&quot;,&quot;มี.ค.&quot;,&quot;เม.ย.&quot;,&quot;พ.ค.&quot;,&quot;มิ.ย.&quot;,&quot;ก.ค.&quot;,&quot;ส.ค.&quot;,&quot;ก.ย.&quot;,&quot;ต.ค.&quot;,&quot;พ.ย.&quot;,&quot;ธ.ค.&quot;]; const [y,m,d]=iso.split(&quot;-&quot;); return `${Number(d)} ${months[Number(m)]} ${Number(y)+543}`; }
+function oppClass(opp) { return opp===&quot;High&quot; ? &quot;high&quot; : opp===&quot;Med&quot; ? &quot;med&quot; : &quot;low&quot;; }
+function latestDate(items) { return items.reduce((m,p)=&gt;p.updateDate&gt;m?p.updateDate:m,&quot;&quot;); }
+function allRegions() { return [&quot;ภาคเหนือ&quot;,&quot;ภาคตะวันออก&quot;,&quot;ภาคใต้ตอนบน&quot;,&quot;ภาคตะวันตก&quot;,&quot;ภาคกลาง&quot;,&quot;ภาคอีสาน&quot;, ...projects.map(p=&gt;p.region)].filter((v,i,a)=&gt;v &amp;&amp; a.indexOf(v)===i); }
+function filtered() {
+  const region = regionFilter.value || &quot;ALL&quot;; const opp = oppFilter.value || &quot;ALL&quot;; const q = (searchBox.value || &quot;&quot;).toLowerCase();
+  return projects.filter(p =&gt; (region===&quot;ALL&quot; || p.region===region) &amp;&amp; (opp===&quot;ALL&quot; || p.opp===opp) &amp;&amp; (!q || (p.province+p.project+p.type+p.stage+p.note+p.action+p.region).toLowerCase().includes(q)));
+}
+function groupByProvince(list) { const g = {}; list.forEach(p =&gt; { if(!g[p.province]) g[p.province]=[]; g[p.province].push(p); }); return g; }
+function renderFilters() {
+  const currentRegion = regionFilter.value || &quot;ALL&quot;; const regions = [&quot;ALL&quot;, ...allRegions()];
+  regionFilter.innerHTML = regions.map(r =&gt; `&lt;option value=&quot;${r}&quot;&gt;${r===&quot;ALL&quot;?&quot;ทั้งหมด&quot;:r}&lt;/option&gt;`).join(&quot;&quot;); regionFilter.value = regions.includes(currentRegion) ? currentRegion : &quot;ALL&quot;;
+  fRegion.innerHTML = allRegions().map(r =&gt; `&lt;option&gt;${r}&lt;/option&gt;`).join(&quot;&quot;);
+}
+function renderKPIs(list) {
+  totalProject.textContent = list.length; totalProvince.textContent = new Set(list.map(p=&gt;p.province)).size; highOpp.textContent = list.filter(p=&gt;p.opp===&quot;High&quot;).length; medOpp.textContent = list.filter(p=&gt;p.opp===&quot;Med&quot;).length; lowOpp.textContent = list.filter(p=&gt;p.opp===&quot;Low&quot;).length; overallLastUpdate.textContent = thaiDate(latestDate(projects));
+}
+function sortedProjects(list) {
+  const sortMode = rankSort?.value || &quot;projectDesc&quot;;
+  return list.slice().sort((a,b) =&gt; {
+    if(sortMode===&quot;lastAsc&quot;) return (a.updateDate||&quot;&quot;).localeCompare(b.updateDate||&quot;&quot;) || b.win-a.win;
+    if(sortMode===&quot;lastDesc&quot;) return (b.updateDate||&quot;&quot;).localeCompare(a.updateDate||&quot;&quot;) || b.win-a.win;
+    if(sortMode===&quot;winDesc&quot;) return b.win-a.win || (b.updateDate||&quot;&quot;).localeCompare(a.updateDate||&quot;&quot;);
+    if(sortMode===&quot;highDesc&quot;) { const rank = {High:3, Med:2, Low:1}; return (rank[b.opp]||0)-(rank[a.opp]||0) || b.win-a.win; }
+    if(sortMode===&quot;provinceAZ&quot;) return a.province.localeCompare(b.province,&quot;th&quot;) || a.project.localeCompare(b.project,&quot;th&quot;);
+    return (b.updateDate||&quot;&quot;).localeCompare(a.updateDate||&quot;&quot;) || b.win-a.win;
+  });
+}
+function provinceRows(list) {
+  const grouped = groupByProvince(list);
+  const rows = Object.entries(grouped).map(([province,items])=&gt;({province, count: items.length, last: latestDate(items), high: items.filter(p=&gt;p.opp===&quot;High&quot;).length, avgWin: Math.round(items.reduce((s,p)=&gt;s+(Number(p.win)||0),0)/Math.max(1,items.length))}));
+  const sortMode = rankSort?.value || &quot;projectDesc&quot;;
+  rows.sort((a,b) =&gt; {
+    if(sortMode===&quot;projectAsc&quot;) return a.count-b.count || b.last.localeCompare(a.last);
+    if(sortMode===&quot;lastDesc&quot;) return b.last.localeCompare(a.last) || b.count-a.count;
+    if(sortMode===&quot;lastAsc&quot;) return a.last.localeCompare(b.last) || b.count-a.count;
+    if(sortMode===&quot;highDesc&quot;) return b.high-a.high || b.count-a.count || b.last.localeCompare(a.last);
+    if(sortMode===&quot;winDesc&quot;) return b.avgWin-a.avgWin || b.count-a.count;
+    if(sortMode===&quot;provinceAZ&quot;) return a.province.localeCompare(b.province,&quot;th&quot;);
+    return b.count-a.count || b.last.localeCompare(a.last);
+  });
+  return rows;
+}
+function selectProvince(province) { selectedProvince = province; selectedProjectId = null; renderAll(false); }
+function selectProject(id) { const p = projects.find(x=&gt;x.id===id); if(!p) return; selectedProjectId = id; selectedProvince = p.province; renderAll(false); }
+function renderPins(list) {
+  const grouped = groupByProvince(list);
+  const normalPins = [];
+  const activePins = [];
+
+  Object.entries(grouped).forEach(([province, items]) =&gt; {
+    const base = provinceCoords[province] || provinceCoords[&quot;ไม่ระบุจังหวัด&quot;];
+    const sorted = sortedProjects(items);
+
+    sorted.forEach((p, idx) =&gt; {
+      const total = sorted.length;
+      const angle = total === 1 ? -Math.PI/2 : (idx / total) * Math.PI * 2;
+      const radius = total === 1 ? 0 : 18 + Math.min(total,5)*3;
+      const x = base.x + Math.cos(angle) * radius;
+      const y = base.y + Math.sin(angle) * radius;
+      const active = selectedProjectId===p.id ? &quot;active&quot; : &quot;&quot;;
+      const shortName = p.project.replace(&quot;โรงพยาบาล&quot;,&quot;รพ.&quot;).replace(&quot;ประจวบคีรีขันธ์&quot;,&quot;ประจวบฯ&quot;);
+      const safeTitle = `${p.project} | ${p.province}`.replaceAll(&#x27;&quot;&#x27;, &#x27;&amp;quot;&#x27;);
+
+      const pinHtml = `&lt;g class=&quot;svgPin ${oppClass(p.opp)} ${active}&quot; transform=&quot;translate(${x},${y})&quot; onclick=&quot;selectProject(&#x27;${p.id}&#x27;)&quot;&gt;
+        &lt;title&gt;${safeTitle}&lt;/title&gt;
+        &lt;circle class=&quot;pinHalo&quot; cx=&quot;0&quot; cy=&quot;0&quot; r=&quot;22&quot;&gt;&lt;/circle&gt;
+        &lt;circle class=&quot;pinDot&quot; cx=&quot;0&quot; cy=&quot;0&quot; r=&quot;11&quot;&gt;&lt;/circle&gt;
+        &lt;text class=&quot;pinNo&quot; x=&quot;0&quot; y=&quot;0&quot;&gt;${idx+1}&lt;/text&gt;
+        &lt;text class=&quot;pinName&quot; x=&quot;0&quot; y=&quot;-20&quot;&gt;${shortName}&lt;/text&gt;
+      &lt;/g&gt;`;
+
+      if (active) activePins.push(pinHtml);
+      else normalPins.push(pinHtml);
+    });
+  });
+
+  // SVG ไม่มี z-index แบบ HTML ดังนั้นต้องวาด active pin ทีหลังสุด เพื่อให้ขึ้นมาอยู่บนสุด
+  if (typeof pinLayerSvg !== &quot;undefined&quot;) pinLayerSvg.innerHTML = normalPins.join(&quot;&quot;) + activePins.join(&quot;&quot;);
+  if (typeof pinLayer !== &quot;undefined&quot;) pinLayer.innerHTML = &quot;&quot;;
+}
+function renderProvinceChart(list) {
+  const rows = provinceRows(list); const max = Math.max(1, ...rows.map(r=&gt;r.count));
+  provinceChart.innerHTML = rows.map(r =&gt; { const width = Math.max(12, Math.round(r.count/max*100)); return `&lt;div class=&quot;barRow ${selectedProvince===r.province &amp;&amp; !selectedProjectId ? &#x27;active&#x27;:&#x27;&#x27;}&quot; onclick=&quot;selectProvince(&#x27;${r.province}&#x27;)&quot;&gt;&lt;div class=&quot;pLabel&quot;&gt;${r.province}&lt;/div&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;width:${width}%&quot;&gt;${r.count}&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;count&quot;&gt;${r.count}&lt;/div&gt;&lt;/div&gt;`; }).join(&quot;&quot;) || `&lt;div class=&quot;hint&quot;&gt;ไม่พบข้อมูลตาม Filter&lt;/div&gt;`;
+}
+function renderDetail(list) {
+  let useList = [];
+  if(selectedProjectId) useList = list.filter(p=&gt;p.id===selectedProjectId); else if(selectedProvince===&quot;ALL&quot;) useList = list; else useList = list.filter(p=&gt;p.province===selectedProvince);
+  const selected = selectedProjectId ? projects.find(p=&gt;p.id===selectedProjectId) : null;
+  selectedTitle.textContent = selected ? selected.project : (selectedProvince===&quot;ALL&quot; ? &quot;ทั้งหมด&quot; : selectedProvince);
+  selectedMeta.textContent = selected ? `${selected.province} • ${selected.type} • ${selected.region}` : (selectedProvince===&quot;ALL&quot; ? `แสดงทั้งหมด ${useList.length} Project` : `${useList.length} Project ในจังหวัดนี้`);
+  selectedLastUpdate.textContent = `Last Update: ${thaiDate(latestDate(useList))}`;
+  detailList.innerHTML = sortedProjects(useList).map(p =&gt; `&lt;div class=&quot;subCard ${selectedProjectId===p.id?&#x27;active&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;subTop&quot;&gt;&lt;div&gt;&lt;div class=&quot;subName&quot;&gt;${p.project}&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;${p.province} • ${p.type} • ${p.region}&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;badge date&quot;&gt;${thaiDate(p.updateDate)}&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px&quot;&gt;&lt;span class=&quot;badge ${oppClass(p.opp)}&quot;&gt;${p.opp}&lt;/span&gt; &lt;span class=&quot;badge stage&quot;&gt;${p.stage}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;note&quot;&gt;${p.note}&lt;/div&gt;&lt;div class=&quot;next&quot;&gt;Next: ${p.action}&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;light btnSmall&quot; onclick=&quot;openEditModal(&#x27;${p.id}&#x27;)&quot;&gt;Edit&lt;/button&gt;&lt;button class=&quot;danger btnSmall&quot; onclick=&quot;deleteProject(&#x27;${p.id}&#x27;)&quot;&gt;Delete&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;) || `&lt;div class=&quot;subCard&quot;&gt;ไม่พบ Project&lt;/div&gt;`;
+}
+function renderLastUpdate(list) {
+  const latest = sortedProjects(list).slice(0,8);
+  lastUpdateList.innerHTML = latest.map(p =&gt; {
+    const isActive = selectedProjectId===p.id;
+    return `&lt;div class=&quot;updateCard ${isActive?&#x27;active&#x27;:&#x27;&#x27;}&quot; onclick=&quot;selectProject(&#x27;${p.id}&#x27;)&quot;&gt;
+      &lt;div class=&quot;updateTop&quot;&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;updateTitle&quot;&gt;${p.project}&lt;/div&gt;
+          &lt;div class=&quot;meta&quot;&gt;${p.province} • ${p.type} • ${p.region}&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;span class=&quot;badge date&quot;&gt;${thaiDate(p.updateDate)}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;margin-top:8px&quot;&gt;
+        &lt;span class=&quot;badge ${oppClass(p.opp)}&quot;&gt;${p.opp}&lt;/span&gt;
+        &lt;span class=&quot;badge stage&quot;&gt;${p.stage}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;next&quot;&gt;Next: ${p.action || &quot;-&quot;}&lt;/div&gt;
+
+      ${isActive ? `
+        &lt;div class=&quot;updateDetail&quot;&gt;
+          &lt;table class=&quot;updateDetailTable&quot;&gt;
+            &lt;tr&gt;
+              &lt;th&gt;จังหวัด&lt;/th&gt;&lt;td&gt;${p.province}&lt;/td&gt;
+              &lt;th&gt;ประเภท&lt;/th&gt;&lt;td&gt;${p.type}&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Opportunity&lt;/th&gt;&lt;td&gt;&lt;span class=&quot;badge ${oppClass(p.opp)}&quot;&gt;${p.opp}&lt;/span&gt;&lt;/td&gt;
+              &lt;th&gt;Win%&lt;/th&gt;&lt;td&gt;${p.win}%&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Stage&lt;/th&gt;&lt;td colspan=&quot;3&quot;&gt;${p.stage || &quot;-&quot;}&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Key Note&lt;/th&gt;&lt;td colspan=&quot;3&quot; class=&quot;fullText&quot;&gt;${p.note || &quot;-&quot;}&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Next Action&lt;/th&gt;&lt;td colspan=&quot;3&quot; class=&quot;fullText&quot;&gt;${p.action || &quot;-&quot;}&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;` : ``}
+
+      &lt;div class=&quot;actions&quot;&gt;
+        &lt;button class=&quot;light btnSmall&quot; onclick=&quot;event.stopPropagation(); openEditModal(&#x27;${p.id}&#x27;)&quot;&gt;Edit&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;`;
+  }).join(&quot;&quot;) || `&lt;div class=&quot;updateCard&quot;&gt;ไม่พบข้อมูลตาม Filter&lt;/div&gt;`;
+}
+function renderTable(list) {
+  fullRows.innerHTML = sortedProjects(list).map(p=&gt;`&lt;tr&gt;&lt;td&gt;&lt;b&gt;${p.province}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge date&quot;&gt;${p.type}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;${p.project}&lt;/b&gt;&lt;div class=&quot;meta&quot;&gt;${p.region}&lt;/div&gt;&lt;/td&gt;&lt;td&gt;${thaiDate(p.updateDate)}&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge ${oppClass(p.opp)}&quot;&gt;${p.opp}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${p.stage}&lt;/td&gt;&lt;td&gt;${p.note}&lt;/td&gt;&lt;td&gt;${p.action}&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;light btnSmall&quot; onclick=&quot;openEditModal(&#x27;${p.id}&#x27;)&quot;&gt;Edit&lt;/button&gt;&lt;button class=&quot;danger btnSmall&quot; onclick=&quot;deleteProject(&#x27;${p.id}&#x27;)&quot;&gt;Delete&lt;/button&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;);
+}
+function renderAll(resetSelection=true) {
+  hydrate(); renderFilters(); const list = filtered();
+  if(resetSelection &amp;&amp; selectedProjectId &amp;&amp; !list.some(p=&gt;p.id===selectedProjectId)) selectedProjectId = null;
+  if(resetSelection &amp;&amp; selectedProvince !== &quot;ALL&quot; &amp;&amp; !list.some(p=&gt;p.province===selectedProvince)) selectedProvince = &quot;ALL&quot;;
+  renderKPIs(list); renderPins(list); renderProvinceChart(list); renderDetail(list); renderLastUpdate(list); renderTable(list);
+}
+function openAddModal() {
+  editingId = null; modalTitle.textContent = &quot;เพิ่ม Project&quot;; fProject.value = &quot;&quot;; fProvince.value = selectedProvince === &quot;ALL&quot; ? &quot;&quot; : selectedProvince; fType.value = &quot;อบจ.&quot;; fRegion.value = regionFilter.value === &quot;ALL&quot; ? &quot;ภาคตะวันออก&quot; : regionFilter.value; fUpdateDate.value = new Date().toISOString().slice(0,10); fOpp.value = &quot;High&quot;; fStage.value = &quot;&quot;; fWin.value = 50; fNote.value = &quot;&quot;; fAction.value = &quot;&quot;; editModal.classList.add(&quot;show&quot;);
+}
+function openEditModal(id) {
+  const p = projects.find(x=&gt;x.id===id); if(!p) return; editingId = id; modalTitle.textContent = &quot;แก้ไข Project&quot;;
+  fProject.value = p.project; fProvince.value = p.province; fType.value = p.type; fRegion.value = p.region; fUpdateDate.value = p.updateDate; fOpp.value = p.opp; fStage.value = p.stage; fWin.value = p.win; fNote.value = p.note; fAction.value = p.action; editModal.classList.add(&quot;show&quot;);
+}
+function closeModal() { editModal.classList.remove(&quot;show&quot;); }
+function saveProject() {
+  if(!fProject.value.trim()) return alert(&quot;กรุณากรอกชื่อ Project / หน่วยงาน&quot;); if(!fProvince.value.trim()) return alert(&quot;กรุณากรอกจังหวัด&quot;);
+  const item = { id: editingId || (&quot;p_&quot; + Date.now()), project: fProject.value.trim(), province: fProvince.value.trim(), type: fType.value, region: fRegion.value, updateDate: fUpdateDate.value || new Date().toISOString().slice(0,10), opp: fOpp.value, potential: fOpp.value===&quot;High&quot; ? &quot;HIGH&quot; : fOpp.value===&quot;Med&quot; ? &quot;MED&quot; : &quot;LOW&quot;, stage: fStage.value.trim(), win: Number(fWin.value || 0), note: fNote.value.trim(), action: fAction.value.trim(), order: editingId ? (projects.find(x=&gt;x.id===editingId)?.order || projects.length+1) : projects.length+1 };
+  if(editingId) projects = projects.map(p =&gt; p.id===editingId ? item : p); else projects.push(item);
+  selectedProjectId = item.id; selectedProvince = item.province; saveToLocal(false); closeModal(); renderAll(false);
+}
+function deleteProject(id) { if(!confirm(&quot;ลบ Project นี้หรือไม่?&quot;)) return; projects = projects.filter(x=&gt;x.id!==id); if(selectedProjectId===id) selectedProjectId = null; saveToLocal(false); renderAll(); }
+function saveToLocal(showAlert=true) { localStorage.setItem(&quot;thermoAccuratePinMapProjects&quot;, JSON.stringify(projects)); if(showAlert) alert(&quot;บันทึกข้อมูลแล้ว&quot;); }
+function resetData() { if(!confirm(&quot;Reset กลับเป็นข้อมูลเริ่มต้นหรือไม่?&quot;)) return; localStorage.removeItem(&quot;thermoAccuratePinMapProjects&quot;); projects = structuredClone(defaultProjects); selectedProvince = &quot;ALL&quot;; selectedProjectId = null; hydrate(); renderAll(); }
+function downloadHTML() { saveToLocal(false); const blob = new Blob([&quot;&lt;!doctype html&gt;\n&quot;+document.documentElement.outerHTML], {type:&quot;text/html;charset=utf-8&quot;}); const url = URL.createObjectURL(blob); const a = document.createElement(&quot;a&quot;); a.href = url; a.download = &quot;ThermogramAI_Pipeline_Overview.html&quot;; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+editModal.addEventListener(&quot;click&quot;, e =&gt; { if(e.target.classList.contains(&quot;modalBg&quot;)) closeModal(); });
+hydrate(); renderFilters(); renderAll();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+    <iframe id="stat" title="Thermogram.AI Stat Dashboard" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Thermogram.AI Executive Dashboard&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root {
+  --bg:#f6f7fb; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --blue:#2563eb; --blue-soft:#eff6ff; --green:#059669; --green-soft:#ecfdf5;
+  --red:#dc2626; --red-soft:#fef2f2; --amber:#d97706; --amber-soft:#fffbeb;
+  --slate:#334155; --shadow:0 14px 34px rgba(15,23,42,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:&#x27;Inter&#x27;,&#x27;Noto Sans Thai&#x27;,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;}
+.page{width:min(1440px,100%);margin:0 auto;padding:28px;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px;}
+.brand{display:flex;align-items:center;gap:14px;}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#60a5fa);display:grid;place-items:center;color:white;font-weight:800;letter-spacing:-.04em;}
+.brand h1{margin:0;font-size:31px;letter-spacing:-.04em;}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:18px;line-height:1.45;}
+.date{padding:10px 14px;background:white;border:1px solid var(--line);border-radius:999px;color:var(--slate);font-size:16px;font-weight:700;box-shadow:0 8px 20px rgba(15,23,42,.04);}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 62%,#2563eb 100%);color:white;border-radius:30px;padding:36px;min-height:236px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.hero:after{content:&#x27;&#x27;;position:absolute;width:340px;height:340px;border-radius:50%;right:-130px;top:-130px;background:rgba(255,255,255,.10);}
+.hero h2{margin:0;font-size:50px;line-height:1.02;letter-spacing:-.055em;position:relative;z-index:1;}
+.hero .hero-sub{margin-top:12px;max-width:650px;color:rgba(255,255,255,.78);font-size:18px;line-height:1.45;position:relative;z-index:1;}
+.hero-bottom{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1;}
+.hero-pill{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);border-radius:999px;padding:9px 12px;font-size:16px;font-weight:700;}
+.primary-number{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.primary-item{border-radius:24px;padding:24px;background:#f9fafb;border:1px solid var(--line);}
+.primary-item.full{grid-column:span 2;background:var(--blue-soft);border-color:#dbeafe}
+.primary-label{color:var(--muted);font-size:16px;font-weight:800;}
+.primary-value{margin-top:8px;font-size:46px;font-weight:800;letter-spacing:-.055em;line-height:1;}
+.primary-note{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.45;}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);}
+.metric{padding:26px;}
+.metric .label{color:var(--muted);font-size:16px;font-weight:800;min-height:34px;}
+.metric .value{margin-top:10px;font-size:42px;font-weight:800;letter-spacing:-.055em;line-height:1;}
+.metric .note{margin-top:7px;font-size:15px;color:var(--muted);line-height:1.45;}
+.metric.green{background:linear-gradient(180deg,#fff,#f0fdf4)} .metric.green .value{color:var(--green)}
+.metric.red{background:linear-gradient(180deg,#fff,#fef2f2)} .metric.red .value{color:var(--red)}
+.metric.amber{background:linear-gradient(180deg,#fff,#fffbeb)} .metric.amber .value{color:var(--amber)}
+.section-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px;}
+.section{padding:28px;}
+.section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;}
+.section h3{margin:0;font-size:26px;letter-spacing:-.03em;}
+.section .sub{margin:5px 0 0;color:var(--muted);font-size:16px;line-height:1.45;}
+.ring-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:center;}
+.rings{display:grid;gap:14px;}
+.ring-card{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:22px;background:#f9fafb;}
+.ring{width:144px;height:144px;border-radius:50%;display:grid;place-items:center;}
+.ring-core{width:104px;height:104px;border-radius:50%;background:white;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-value{font-size:27px;font-weight:800;letter-spacing:-.045em;}
+.ring-label{font-size:13px;color:var(--muted);font-weight:800;margin-top:4px;}
+.ring-sub{color:var(--muted);font-size:16px;font-weight:700;}
+.matrix{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:10px;}
+.mcell{min-height:96px;border:1px solid var(--line);border-radius:18px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;}
+.mhead{background:#f8fafc;color:var(--slate);font-size:15px;font-weight:800;}
+.mnum{font-size:36px;font-weight:800;line-height:1;}
+.mlab{margin-top:5px;font-size:14px;color:var(--muted);font-weight:800;line-height:1.25;}
+.vbars{height:285px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:end;padding:10px 4px 0;}
+.vbar-item{display:flex;flex-direction:column;align-items:center;height:100%;}
+.vbar-value{font-size:15px!important;color:var(--slate);font-weight:800;margin-bottom:8px;}
+.vbar-frame{flex:1;width:100%;max-width:58px;background:#eef2f7;border-radius:16px;display:flex;align-items:flex-end;overflow:hidden;}
+.vbar-fill{width:100%;background:linear-gradient(180deg,#60a5fa,var(--blue));border-radius:16px 16px 0 0;}
+.vbar-label{margin-top:9px;font-size:16px!important;font-weight:800;}
+.vbar-share{color:var(--muted);font-size:14px!important;margin-top:2px;font-weight:700;}
+.stack{display:grid;gap:18px;}
+.hbar-row{display:grid;grid-template-columns:86px 1fr 110px;gap:11px;align-items:center;margin:14px 0;}
+.hbar-name{font-size:16px;font-weight:800;color:var(--slate);}
+.hbar-track{height:16px;background:#eef2f7;border-radius:999px;overflow:hidden;}
+.hbar-fill{height:100%;border-radius:999px;}
+.hbar-number{text-align:right;font-size:16px;font-weight:800;}
+.hbar-number small{display:block;color:var(--muted);font-size:14px;font-weight:700;}
+.footer{margin-top:16px;display:flex;justify-content:space-between;color:var(--muted);font-size:15px;padding:0 4px;}
+@media(max-width:1180px){.hero-grid,.section-grid,.ring-wrap{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.page{padding:16px}.topbar{align-items:flex-start;flex-direction:column}.primary-number,.cards,.ring-card{grid-template-columns:1fr}.primary-item.full{grid-column:auto}.matrix{grid-template-columns:1fr}.vbars{grid-template-columns:repeat(3,1fr);height:auto}.vbar-frame{height:150px;flex:none}.hbar-row{grid-template-columns:78px 1fr 100px;}}
+@media print{body{background:white}.page{max-width:none;padding:16px}.card,.hero,.primary-number{box-shadow:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;page&quot;&gt;
+
+  &lt;header class=&quot;topbar&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;
+      &lt;div class=&quot;logo&quot;&gt;T&lt;/div&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Thermogram.AI Dashboard&lt;/h1&gt;
+        &lt;p&gt;Case update and pathology-based performance summary&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;date&quot;&gt;Update · 09 Jun 2026&lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;hero-grid&quot;&gt;
+    &lt;div class=&quot;hero&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Breast Screening&lt;br&gt;Case Update&lt;/h2&gt;
+        &lt;div class=&quot;hero-sub&quot;&gt;สรุปจำนวนผู้ตรวจ ผลตรวจเจอ CA breast และประสิทธิภาพของ Thermogram.AI เทียบกับ Pathology / Biopsy&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;hero-bottom&quot;&gt;
+        &lt;div class=&quot;hero-pill&quot;&gt;Total screened 6,110&lt;/div&gt;
+        &lt;div class=&quot;hero-pill&quot;&gt;CA breast 15&lt;/div&gt;
+        &lt;div class=&quot;hero-pill&quot;&gt;Detection 0.25%&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;primary-number&quot;&gt;
+      &lt;div class=&quot;primary-item full&quot;&gt;
+        &lt;div class=&quot;primary-label&quot;&gt;จำนวนผู้ที่ตรวจไปแล้ว&lt;/div&gt;
+        &lt;div class=&quot;primary-value&quot;&gt;6,110&lt;/div&gt;
+        &lt;div class=&quot;primary-note&quot;&gt;Total screened cases&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;primary-item&quot;&gt;
+        &lt;div class=&quot;primary-label&quot;&gt;Sensitivity&lt;/div&gt;
+        &lt;div class=&quot;primary-value&quot;&gt;85.7%&lt;/div&gt;
+        &lt;div class=&quot;primary-note&quot;&gt;TP 12 / CA 14&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;primary-item&quot;&gt;
+        &lt;div class=&quot;primary-label&quot;&gt;Specificity&lt;/div&gt;
+        &lt;div class=&quot;primary-value&quot;&gt;89.6%&lt;/div&gt;
+        &lt;div class=&quot;primary-note&quot;&gt;TN 43 / Non-CA 48&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;cards&quot;&gt;
+    &lt;div class=&quot;card metric green&quot;&gt;&lt;div class=&quot;label&quot;&gt;Sensitivity&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;85.7%&lt;/div&gt;&lt;div class=&quot;note&quot;&gt;Pathology reference&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card metric green&quot;&gt;&lt;div class=&quot;label&quot;&gt;Specificity&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;89.6%&lt;/div&gt;&lt;div class=&quot;note&quot;&gt;Pathology reference&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card metric red&quot;&gt;&lt;div class=&quot;label&quot;&gt;จำนวน CA breast&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;15&lt;/div&gt;&lt;div class=&quot;note&quot;&gt;Confirmed cases&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card metric amber&quot;&gt;&lt;div class=&quot;label&quot;&gt;% การตรวจเจอ&lt;/div&gt;&lt;div class=&quot;value&quot;&gt;0.25%&lt;/div&gt;&lt;div class=&quot;note&quot;&gt;CA / total screened&lt;/div&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section-grid&quot;&gt;
+    &lt;div class=&quot;card section&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;&lt;div&gt;&lt;h3&gt;Performance Summary&lt;/h3&gt;&lt;div class=&quot;sub&quot;&gt;Sensitivity / Specificity from pathology-confirmed cases&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;ring-wrap&quot;&gt;
+        &lt;div class=&quot;rings&quot;&gt;
+          
+    &lt;div class=&quot;ring-card&quot;&gt;
+      &lt;div class=&quot;ring&quot; style=&quot;background:conic-gradient(#2563eb 308.6deg, #e5e7eb 0deg);&quot;&gt;
+        &lt;div class=&quot;ring-core&quot;&gt;
+          &lt;div class=&quot;ring-value&quot;&gt;85.7%&lt;/div&gt;
+          &lt;div class=&quot;ring-label&quot;&gt;Sensitivity&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ring-sub&quot;&gt;TP 12 / 14&lt;/div&gt;
+    &lt;/div&gt;
+          
+    &lt;div class=&quot;ring-card&quot;&gt;
+      &lt;div class=&quot;ring&quot; style=&quot;background:conic-gradient(#059669 322.5deg, #e5e7eb 0deg);&quot;&gt;
+        &lt;div class=&quot;ring-core&quot;&gt;
+          &lt;div class=&quot;ring-value&quot;&gt;89.6%&lt;/div&gt;
+          &lt;div class=&quot;ring-label&quot;&gt;Specificity&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ring-sub&quot;&gt;TN 43 / 48&lt;/div&gt;
+    &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;matrix&quot;&gt;
+          &lt;div class=&quot;mcell mhead&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;mcell mhead&quot;&gt;Pathology CA&lt;/div&gt;
+          &lt;div class=&quot;mcell mhead&quot;&gt;Pathology Non-CA&lt;/div&gt;
+          &lt;div class=&quot;mcell mhead&quot;&gt;TMG Positive&lt;/div&gt;
+          &lt;div class=&quot;mcell&quot;&gt;&lt;div class=&quot;mnum&quot;&gt;12&lt;/div&gt;&lt;div class=&quot;mlab&quot;&gt;True Positive&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;mcell&quot;&gt;&lt;div class=&quot;mnum&quot;&gt;5&lt;/div&gt;&lt;div class=&quot;mlab&quot;&gt;False Positive&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;mcell mhead&quot;&gt;TMG Negative&lt;/div&gt;
+          &lt;div class=&quot;mcell&quot;&gt;&lt;div class=&quot;mnum&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;mlab&quot;&gt;False Negative&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;mcell&quot;&gt;&lt;div class=&quot;mnum&quot;&gt;43&lt;/div&gt;&lt;div class=&quot;mlab&quot;&gt;True Negative&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;card section&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;&lt;div&gt;&lt;h3&gt;B-score Distribution&lt;/h3&gt;&lt;div class=&quot;sub&quot;&gt;จำนวนเคสแยกตาม B-score 0–5&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;vbars&quot;&gt;
+        &lt;div class=&quot;vbar-item&quot;&gt;
+          &lt;div class=&quot;vbar-value&quot;&gt;25&lt;/div&gt;
+          &lt;div class=&quot;vbar-frame&quot;&gt;&lt;div class=&quot;vbar-fill&quot; style=&quot;height:0.7%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;vbar-label&quot;&gt;0&lt;/div&gt;
+          &lt;div class=&quot;vbar-share&quot;&gt;0.4%&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;vbar-item&quot;&gt;
+          &lt;div class=&quot;vbar-value&quot;&gt;3,550&lt;/div&gt;
+          &lt;div class=&quot;vbar-frame&quot;&gt;&lt;div class=&quot;vbar-fill&quot; style=&quot;height:100.0%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;vbar-label&quot;&gt;1&lt;/div&gt;
+          &lt;div class=&quot;vbar-share&quot;&gt;58.1%&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;vbar-item&quot;&gt;
+          &lt;div class=&quot;vbar-value&quot;&gt;1,968&lt;/div&gt;
+          &lt;div class=&quot;vbar-frame&quot;&gt;&lt;div class=&quot;vbar-fill&quot; style=&quot;height:55.4%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;vbar-label&quot;&gt;2&lt;/div&gt;
+          &lt;div class=&quot;vbar-share&quot;&gt;32.2%&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;vbar-item&quot;&gt;
+          &lt;div class=&quot;vbar-value&quot;&gt;280&lt;/div&gt;
+          &lt;div class=&quot;vbar-frame&quot;&gt;&lt;div class=&quot;vbar-fill&quot; style=&quot;height:7.9%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;vbar-label&quot;&gt;3&lt;/div&gt;
+          &lt;div class=&quot;vbar-share&quot;&gt;4.6%&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;vbar-item&quot;&gt;
+          &lt;div class=&quot;vbar-value&quot;&gt;255&lt;/div&gt;
+          &lt;div class=&quot;vbar-frame&quot;&gt;&lt;div class=&quot;vbar-fill&quot; style=&quot;height:7.2%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;vbar-label&quot;&gt;4&lt;/div&gt;
+          &lt;div class=&quot;vbar-share&quot;&gt;4.2%&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;vbar-item&quot;&gt;
+          &lt;div class=&quot;vbar-value&quot;&gt;32&lt;/div&gt;
+          &lt;div class=&quot;vbar-frame&quot;&gt;&lt;div class=&quot;vbar-fill&quot; style=&quot;height:0.9%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;vbar-label&quot;&gt;5&lt;/div&gt;
+          &lt;div class=&quot;vbar-share&quot;&gt;0.5%&lt;/div&gt;
+        &lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;section-grid&quot;&gt;
+    &lt;div class=&quot;card section&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;&lt;div&gt;&lt;h3&gt;Age Distribution&lt;/h3&gt;&lt;div class=&quot;sub&quot;&gt;ช่วงอายุของผู้เข้ารับการตรวจทั้งหมด&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;&amp;lt;35&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:40.7%; background:#2563eb;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;809&lt;small&gt;13.2%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;35–44&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:82.2%; background:#2563eb;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;1,633&lt;small&gt;26.7%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;45–54&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:100.0%; background:#2563eb;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;1,986&lt;small&gt;32.5%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;55–64&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:66.8%; background:#2563eb;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;1,326&lt;small&gt;21.7%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;≥65&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:17.9%; background:#2563eb;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;356&lt;small&gt;5.8%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;card section&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;&lt;div&gt;&lt;h3&gt;BI-RADS Distribution&lt;/h3&gt;&lt;div class=&quot;sub&quot;&gt;รวม BI-RADS 4A / 4B / 4C เป็น BI-RADS 4&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;0&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:0.1%; background:#64748b;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;1&lt;small&gt;0.0%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;1&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:100.0%; background:#64748b;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;1,415&lt;small&gt;58.7%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;2&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:47.9%; background:#64748b;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;678&lt;small&gt;28.1%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;3&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:15.7%; background:#64748b;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;222&lt;small&gt;9.2%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;4&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:5.9%; background:#64748b;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;83&lt;small&gt;3.4%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;5&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:0.8%; background:#64748b;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;11&lt;small&gt;0.5%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;hbar-row&quot;&gt;
+          &lt;div class=&quot;hbar-name&quot;&gt;6&lt;/div&gt;
+          &lt;div class=&quot;hbar-track&quot;&gt;&lt;div class=&quot;hbar-fill&quot; style=&quot;width:0.1%; background:#64748b;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;hbar-number&quot;&gt;1&lt;small&gt;0.0%&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;div&gt;Generated from 090626_stat(1).xlsx&lt;/div&gt;
+    &lt;div&gt;Thermogram.AI Executive Dashboard&lt;/div&gt;
+  &lt;/footer&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </main>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll("iframe").forEach(f => f.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".tabBtn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+</script>
+</body>
+</html>
